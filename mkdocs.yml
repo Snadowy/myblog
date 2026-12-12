@@ -41,6 +41,8 @@ theme:
 
 nav:
   - 首页: index.md
+  - 题解:
+      - 体检: solutions/24691-medical-checkup.md
 
 plugins:
   - search:
