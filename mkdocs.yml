@@ -47,6 +47,7 @@ nav:
       - algorithms/index.md
       - 时间复杂度: algorithms/complexity.md
       - 二分查找: algorithms/binary-search.md
+      - 快速排序: algorithms/quick-sort.md
   - 数据结构:
       - data-structures/index.md
       - 栈与队列: data-structures/stack-and-queue.md
