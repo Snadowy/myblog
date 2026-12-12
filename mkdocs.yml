@@ -40,21 +40,7 @@ theme:
     - content.code.copy
 
 nav:
-  - 入门:
-      - 首页: index.md
-      - 学习路线: getting-started/roadmap.md
-  - 算法基础:
-      - algorithms/index.md
-      - 时间复杂度: algorithms/complexity.md
-      - 二分查找: algorithms/binary-search.md
-      - 快速排序: algorithms/quick-sort.md
-  - 数据结构:
-      - data-structures/index.md
-      - 栈与队列: data-structures/stack-and-queue.md
-  - 题解:
-      - solutions/index.md
-      - 两数之和: solutions/two-sum.md
-  - 写作指南: writing.md
+  - 首页: index.md
 
 plugins:
   - search:
