@@ -105,27 +105,28 @@ aaa
 
 ```cpp
 #include <iostream>
-#include <memory>
 #include <string>
+#include <vector>
+using namespace std;
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-    std::string s, p;
-    if (!std::getline(std::cin, s) || !std::getline(std::cin, p)) return 0;
-    const std::size_t n = s.size(), m = p.size();
+    string s, p;
+    if (!getline(cin, s) || !getline(cin, p)) return 0;
+    const size_t n = s.size(), m = p.size();
 
     if (m == 0) {
-        std::cout << 0;
-        for (std::size_t i = 1; i <= n; ++i) std::cout << ' ' << i;
-        std::cout << '\n';
+        cout << 0;
+        for (size_t i = 1; i <= n; ++i) cout << ' ' << i;
+        cout << '\n';
         return 0;
     }
 
     // 建表，数组初值全为 0
-    auto next = std::make_unique<std::size_t[]>(m);
-    for (std::size_t i = 1, j = 0; i < m; ++i) {
+    vector<size_t> next(m, 0);
+    for (size_t i = 1, j = 0; i < m; ++i) {
         while (j > 0 && p[i] != p[j])
             j = next[j - 1];
         if (p[i] == p[j]) ++j;
@@ -134,18 +135,18 @@ int main() {
 
     // 扫描文本，找到一个就输出一个
     bool first = true;
-    for (std::size_t i = 0, j = 0; i < n; ++i) {
+    for (size_t i = 0, j = 0; i < n; ++i) {
         while (j > 0 && s[i] != p[j])
             j = next[j - 1];  // 仍然比较当前的 s[i]
         if (s[i] == p[j]) ++j;
         if (j == m) {
-            if (!first) std::cout << ' ';
-            std::cout << i - m + 1;
+            if (!first) cout << ' ';
+            cout << i - m + 1;
             first = false;
             j = next[m - 1];  // 保留重叠部分
         }
     }
-    std::cout << '\n';
+    cout << '\n';
 }
 ```
 
