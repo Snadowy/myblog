@@ -239,3 +239,50 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.md-typeset .kmp-match {
+  max-width: 25rem;
+  width: 100%;
+  margin: 1.2rem auto;
+  padding: .7rem .45rem;
+  border: 1px solid var(--wiki-line);
+  border-radius: .45rem;
+  background: var(--wiki-paper);
+}
+
+.kmp-match > div {
+  display: grid;
+  grid-template-columns: 3rem repeat(8, minmax(0, 1fr));
+  gap: .12rem;
+  align-items: center;
+  margin-bottom: .2rem;
+  text-align: center;
+  font-family: var(--md-code-font-family);
+}
+
+.kmp-match span, .kmp-match i, .md-typeset .kmp-match figcaption {
+  font: normal .64rem/1.6 var(--md-text-font-family);
+  color: var(--wiki-muted);
+}
+
+.kmp-match b {
+  border-radius: .18rem;
+  line-height: 1.8;
+}
+
+.kmp-match .keep {
+  color: var(--wiki-blue);
+  background: var(--wiki-tint);
+  border-bottom: 2px solid currentColor;
+}
+
+.kmp-match .now {
+  background: var(--wiki-blue);
+  color: var(--md-default-bg-color);
+}
+
+.kmp-match .miss {
+  color: #b33131;
+  background: #ffe3df;
+  text-decoration: line-through;
+}
