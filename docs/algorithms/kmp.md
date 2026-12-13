@@ -103,10 +103,14 @@ aaa
 
 第一行输入文本串，第二行输入模式串，均可含空格。按升序输出从 0 开始的匹配位置。无匹配时输出空行，空模式串匹配所有 $n+1$ 个边界。
 
+模板用全局数组 `nxt` 存放上文的 `next` 表，按模式串最长 $10^6$ 字节预留空间。做题时按模式串的长度上限调整数组大小即可。
+
 ```cpp
 #include <iostream>
 #include <string>
 using namespace std;
+
+int nxt[1000005];
 
 int main() {
     ios::sync_with_stdio(false);
@@ -124,31 +128,28 @@ int main() {
         return 0;
     }
 
-    // 按模式串长度分配前缀表
-    int *next = new int[m];
-    next[0] = 0;
+    // 建表，全局数组的初值为 0
     for (int i = 1, j = 0; i < m; ++i) {
         while (j > 0 && p[i] != p[j])
-            j = next[j - 1];
+            j = nxt[j - 1];
         if (p[i] == p[j]) ++j;
-        next[i] = j;
+        nxt[i] = j;
     }
 
     // 扫描文本，找到一个就输出一个
     bool first = true;
     for (int i = 0, j = 0; i < n; ++i) {
         while (j > 0 && s[i] != p[j])
-            j = next[j - 1];  // 仍然比较当前的 s[i]
+            j = nxt[j - 1];  // 仍然比较当前的 s[i]
         if (s[i] == p[j]) ++j;
         if (j == m) {
             if (!first) cout << ' ';
             cout << i - m + 1;
             first = false;
-            j = next[m - 1];  // 保留重叠部分
+            j = nxt[m - 1];  // 保留重叠部分
         }
     }
     cout << '\n';
-    delete[] next;
 }
 ```
 
@@ -188,4 +189,4 @@ int main() {
 
 每读一个字符，`j` 最多增加 1。每次回退至少让 `j` 减少 1，且 `j` 始终非负。因此扫描 $n$ 个字符，回退总次数最多为 $n$。建表同理。
 
-建表用 $O(m)$ 时间，搜索用 $O(n)$ 时间。总时间 **$O(n+m)$**，除输入外只需 **$O(m)$** 空间保存前缀表。
+建表用 $O(m)$ 时间，搜索用 $O(n)$ 时间。总时间 **$O(n+m)$**。前缀表实际使用 $m$ 个元素，模板固定预留了 1000005 个 `int`，按每个 4 字节计算约占 3.8 MiB。
