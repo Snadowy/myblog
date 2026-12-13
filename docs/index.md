@@ -2,4 +2,5 @@
 
 这里将记录算法、数据结构和竞赛题解。
 
+- [KMP 算法](algorithms/kmp.md) · 从失配回退推导前缀函数，附 C++17 模板。
 - [体检（题目 24691）](solutions/24691-medical-checkup.md) · 插空法、捆绑法与高精度。
