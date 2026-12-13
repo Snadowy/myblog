@@ -106,7 +106,6 @@ aaa
 ```cpp
 #include <iostream>
 #include <string>
-#include <vector>
 using namespace std;
 
 int main() {
@@ -114,19 +113,21 @@ int main() {
     cin.tie(nullptr);
 
     string s, p;
-    if (!getline(cin, s) || !getline(cin, p)) return 0;
-    const size_t n = s.size(), m = p.size();
+    getline(cin, s);
+    getline(cin, p);
+    int n = (int)s.size(), m = (int)p.size();
 
     if (m == 0) {
         cout << 0;
-        for (size_t i = 1; i <= n; ++i) cout << ' ' << i;
+        for (int i = 1; i <= n; ++i) cout << ' ' << i;
         cout << '\n';
         return 0;
     }
 
-    // 建表，数组初值全为 0
-    vector<size_t> next(m, 0);
-    for (size_t i = 1, j = 0; i < m; ++i) {
+    // 按模式串长度分配前缀表
+    int *next = new int[m];
+    next[0] = 0;
+    for (int i = 1, j = 0; i < m; ++i) {
         while (j > 0 && p[i] != p[j])
             j = next[j - 1];
         if (p[i] == p[j]) ++j;
@@ -135,7 +136,7 @@ int main() {
 
     // 扫描文本，找到一个就输出一个
     bool first = true;
-    for (size_t i = 0, j = 0; i < n; ++i) {
+    for (int i = 0, j = 0; i < n; ++i) {
         while (j > 0 && s[i] != p[j])
             j = next[j - 1];  // 仍然比较当前的 s[i]
         if (s[i] == p[j]) ++j;
@@ -147,6 +148,7 @@ int main() {
         }
     }
     cout << '\n';
+    delete[] next;
 }
 ```
 
