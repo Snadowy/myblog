@@ -101,9 +101,11 @@ aaa
 
 ## C++17 模板 { #cpp17 }
 
-第一行输入文本串，第二行输入模式串，均可含空格。按升序输出从 0 开始的匹配位置。无匹配时输出空行，空模式串匹配所有 $n+1$ 个边界。
+按[洛谷 P3375【模板】KMP](https://www.luogu.com.cn/problem/P3375) 的格式，第一行输入文本串 `s`，第二行输入模式串 `p`。两串都只含大写英文字母，长度均为 $1$ 到 $10^6$。
 
-模板用全局数组 `nxt` 存放上文的 `next` 表，按模式串最长 $10^6$ 字节预留空间。做题时按模式串的长度上限调整数组大小即可。
+代码沿用上文从 0 开始的下标。题目要求匹配位置**从 1 开始**，所以把起点 `i - m + 1` 加一，输出 `i - m + 2`，每个位置占一行。
+
+最后一行输出模式串每个前缀的最长 border 长度，也就是上文的 `next` 表。代码用全局数组 `nxt` 存这张表。没有匹配时只输出这一行。
 
 ```cpp
 #include <iostream>
@@ -117,16 +119,8 @@ int main() {
     cin.tie(nullptr);
 
     string s, p;
-    getline(cin, s);
-    getline(cin, p);
+    cin >> s >> p;
     int n = (int)s.size(), m = (int)p.size();
-
-    if (m == 0) {
-        cout << 0;
-        for (int i = 1; i <= n; ++i) cout << ' ' << i;
-        cout << '\n';
-        return 0;
-    }
 
     // 建表，全局数组的初值为 0
     for (int i = 1, j = 0; i < m; ++i) {
@@ -137,19 +131,21 @@ int main() {
     }
 
     // 扫描文本，找到一个就输出一个
-    bool first = true;
     for (int i = 0, j = 0; i < n; ++i) {
         while (j > 0 && s[i] != p[j])
             j = nxt[j - 1];  // 仍然比较当前的 s[i]
         if (s[i] == p[j]) ++j;
         if (j == m) {
-            if (!first) cout << ' ';
-            cout << i - m + 1;
-            first = false;
+            cout << i - m + 2 << '\n';
             j = nxt[m - 1];  // 保留重叠部分
         }
     }
+    for (int i = 0; i < m; ++i) {
+        if (i > 0) cout << ' ';
+        cout << nxt[i];
+    }
     cout << '\n';
+    return 0;
 }
 ```
 
@@ -158,13 +154,16 @@ int main() {
     输入
 
     ```text
-    aaaaa
-    aaa
+    AAAAA
+    AAA
     ```
 
     输出
 
     ```text
+    1
+    2
+    3
     0 1 2
     ```
 
@@ -173,17 +172,16 @@ int main() {
     输入
 
     ```text
-    abababac
-    ababac
+    ABABABAC
+    ABABAC
     ```
 
     输出
 
     ```text
-    2
+    3
+    0 0 1 2 3 0
     ```
-
-`std::string` 按字节计数。输入 UTF-8 中文时，输出的是字节偏移。
 
 ## 复杂度
 
