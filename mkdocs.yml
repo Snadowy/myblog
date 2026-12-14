@@ -46,6 +46,7 @@ nav:
   - 题解:
       - 体检: solutions/24691-medical-checkup.md
       - 镜像标记: solutions/mirror.md
+      - KMP2: solutions/8517-kmp2.md
 
 plugins:
   - search:

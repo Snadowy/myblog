@@ -5,3 +5,4 @@
 - [KMP 算法](algorithms/kmp.md) · 从失配回退推导前缀函数，附 C++17 模板。
 - [体检（题目 24691）](solutions/24691-medical-checkup.md) · 插空法、捆绑法与高精度。
 - [镜像标记](solutions/mirror.md) · 双指针定位第一次失配，用 Z 函数枚举删除长度。
+- [KMP2（题目 8517）](solutions/8517-kmp2.md) · 用 KMP 和贪心求最多能选出多少个互不重叠的模式串。
