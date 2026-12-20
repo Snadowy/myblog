@@ -1,9 +1,9 @@
 #include <iostream>
-#include <map>
+#include <unordered_map>
 using namespace std;
 
 int dp[200005], pre[200005], pos[200005];
-map<int, int> best;
+unordered_map<int, int> best;
 
 int main() {
     ios::sync_with_stdio(false);
@@ -11,6 +11,7 @@ int main() {
 
     int n, last = 0;
     cin >> n;
+    best.reserve(2 * n);
     for (int i = 1; i <= n; ++i) {
         int x;
         cin >> x;
