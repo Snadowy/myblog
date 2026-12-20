@@ -17,9 +17,9 @@ int main() {
         cin >> x;
         pre[i] = best[x - 1];
         dp[i] = dp[pre[i]] + 1;
-        if (dp[i] > dp[best[x]])
+        if (dp[i] >= dp[best[x]])  // 同一个值的最优长度相同时，保留较晚的下标
             best[x] = i;
-        if (dp[i] > dp[last])
+        if (dp[i] > dp[last])  // 全局最长长度相同时，保留最早的结尾
             last = i;
     }
 
