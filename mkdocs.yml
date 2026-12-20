@@ -48,6 +48,7 @@ nav:
       - 镜像标记: solutions/mirror.md
       - KMP2: solutions/8517-kmp2.md
       - 字典查询: solutions/8523-dictionary.md
+      - 连号笔记: solutions/24693-consecutive-notes.md
 
 plugins:
   - search:
