@@ -2,33 +2,38 @@
 #include <map>
 using namespace std;
 
-int a[200005];
-map<int, int> f;
+int dp[200005], pre[200005], pos[200005];
+map<int, int> best;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n, ans = 0, last = 0;
+    int n, last = 0;
     cin >> n;
     for (int i = 1; i <= n; ++i) {
-        cin >> a[i];
-        int x = a[i];
-        int len = f[x - 1] + 1;
-        f[x] = len;
-        if (len > ans) {
-            ans = len;
-            last = x;
-        }
+        int x;
+        cin >> x;
+        pre[i] = best[x - 1];
+        dp[i] = dp[pre[i]] + 1;
+        if (dp[i] > dp[best[x]])
+            best[x] = i;
+        if (dp[i] > dp[last])
+            last = i;
+    }
+
+    int ans = dp[last];
+    for (int i = ans; i >= 1; --i) {
+        pos[i] = last;
+        last = pre[last];
     }
 
     cout << ans << '\n';
-    int need = last - ans + 1;
-    for (int i = 1; i <= n && need <= last; ++i) {
-        if (a[i] == need) {
-            cout << i << (need == last ? '\n' : ' ');
-            ++need;
-        }
+    for (int i = 1; i <= ans; ++i) {
+        if (i > 1)
+            cout << ' ';
+        cout << pos[i];
     }
+    cout << '\n';
     return 0;
 }

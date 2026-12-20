@@ -7,4 +7,4 @@
 - [镜像标记](solutions/mirror.md) · 双指针定位第一次失配，用 Z 函数枚举删除长度。
 - [KMP2（题目 8517）](solutions/8517-kmp2.md) · 用 KMP 和贪心求最多能选出多少个互不重叠的模式串。
 - [字典查询（题目 8523）](solutions/8523-dictionary.md) · 用 `find` 查找连续子串，再用 `sort` 按字典序输出。
-- [连号笔记（题目 24693）](solutions/24693-consecutive-notes.md) · 按末尾值做动态规划，再从左往右贪心找回下标。
+- [连号笔记（题目 24693）](solutions/24693-consecutive-notes.md) · 用动态规划记录最优前驱，从终点倒推下标。
