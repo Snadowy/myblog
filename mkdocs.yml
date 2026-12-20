@@ -49,6 +49,7 @@ nav:
       - KMP2: solutions/8517-kmp2.md
       - 字典查询: solutions/8523-dictionary.md
       - 连号笔记: solutions/24693-consecutive-notes.md
+      - 不重复数字: solutions/8525-distinct-numbers.md
 
 plugins:
   - search:
